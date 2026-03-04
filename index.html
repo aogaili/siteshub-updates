@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteHub — Updates</title>
+  <style>
+    :root {
+      --transition: 0.3s ease;
+    }
+
+    [data-theme="dark"] {
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-bg: rgba(99, 102, 241, 0.12);
+      --primary-border: rgba(99, 102, 241, 0.3);
+      --bg: #1a1a1e;
+      --bg-surface: #242428;
+      --bg-elevated: #2a2a2e;
+      --bg-hover: #303036;
+      --text: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --shadow: rgba(0, 0, 0, 0.3);
+      --green: #4ade80;
+      --green-bg: rgba(74, 222, 128, 0.1);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.1);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.1);
+      --orange: #fb923c;
+      --orange-bg: rgba(251, 146, 60, 0.1);
+      --hero-gradient: linear-gradient(135deg, #0f0f12 0%, #1a1a2e 50%, #1e1b4b 100%);
+      --screenshot-border: rgba(255, 255, 255, 0.08);
+      --screenshot-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="light"] {
+      --primary: #556cd6;
+      --primary-hover: #6366f1;
+      --primary-bg: rgba(85, 108, 214, 0.08);
+      --primary-border: rgba(85, 108, 214, 0.25);
+      --bg: #f5f5f7;
+      --bg-surface: #ffffff;
+      --bg-elevated: #ffffff;
+      --bg-hover: #f0f0f2;
+      --text: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow: rgba(0, 0, 0, 0.06);
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --orange: #ea580c;
+      --orange-bg: #fff7ed;
+      --hero-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+      --screenshot-border: #e2e8f0;
+      --screenshot-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: var(--bg);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* RTL support */
+    [dir="rtl"] body {
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Arabic UI', sans-serif;
+    }
+    [dir="rtl"] .verify-box {
+      border-left: none;
+      border-right: 3px solid var(--primary);
+      border-radius: 8px 0 0 8px;
+    }
+    [dir="rtl"] .section ul { padding-left: 0; padding-right: 1.25rem; }
+    [dir="rtl"] .walkthrough li { padding-left: 0; padding-right: 2.5rem; }
+    [dir="rtl"] .walkthrough li::before { left: auto; right: 0; }
+    [dir="rtl"] .release-item .release-tag { margin-left: 0; margin-right: 0.4rem; }
+    [dir="rtl"] .sidebar-toc .toc-badge { margin-left: 0; margin-right: 0.3rem; }
+    [dir="rtl"] .sidebar { border-right: none; border-left: 1px solid var(--border); }
+    [dir="rtl"] .sidebar-logo { flex-direction: row-reverse; }
+    [dir="rtl"] .perf-table th { text-align: right; }
+    [dir="rtl"] .overview-section { border-left: none; border-right: 3px solid var(--primary); }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    .main-content {
+      overflow-y: auto;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sidebar-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: white;
+    }
+    .sidebar-logo-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-btn {
+      flex: 1;
+      padding: 0.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      text-align: center;
+    }
+    .lang-btn:hover {
+      background: var(--bg-hover);
+    }
+    .lang-btn.active {
+      background: var(--primary-bg);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      margin-bottom: 1rem;
+    }
+    .download-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+    .download-btn svg { width: 14px; height: 14px; }
+
+    /* Release list */
+    .sidebar h3 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .release-list {
+      list-style: none;
+    }
+    .release-item {
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+      transition: background var(--transition);
+      text-decoration: none;
+      display: block;
+    }
+    .release-item:hover {
+      background: var(--bg-hover);
+    }
+    .release-item.active {
+      background: var(--primary-bg);
+      border: 1px solid var(--primary-border);
+    }
+    .release-item .release-version {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .release-item .release-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .release-item .release-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .release-tag.current { background: var(--green-bg); color: var(--green); }
+    .release-tag.prod { background: var(--blue-bg); color: var(--blue); }
+
+    /* Sidebar TOC */
+    .sidebar-toc {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-toc a {
+      display: block;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all var(--transition);
+    }
+    .sidebar-toc a:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+    .sidebar-toc .toc-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      margin-left: 0.3rem;
+      vertical-align: middle;
+    }
+    .toc-badge.requested { background: var(--green-bg); color: var(--green); }
+    .toc-badge.new { background: var(--blue-bg); color: var(--blue); }
+    .toc-badge.improved { background: var(--orange-bg); color: var(--orange); }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-gradient);
+      color: white;
+      padding: 3.5rem 2rem 3rem;
+      transition: background var(--transition);
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.8;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat .num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .hero-stat .label {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-cta {
+      margin-top: 2rem;
+    }
+    .hero-cta a {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.15s;
+    }
+    .hero-cta a:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    /* Section */
+    .section {
+      background: var(--bg-surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+      transition: all var(--transition);
+    }
+    .section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+    }
+    .section-badge.requested { background: var(--green-bg); color: var(--green); }
+    .section-badge.new { background: var(--blue-bg); color: var(--blue); }
+    .section-badge.improved { background: var(--orange-bg); color: var(--orange); }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.6rem;
+      color: var(--text);
+    }
+
+    .section ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .section li {
+      margin-bottom: 0.35rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+    .section li strong { color: var(--text); }
+    .section p {
+      margin-bottom: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+    .section p em { color: var(--text-muted); }
+
+    /* Feature number */
+    .feature-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: white;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Verify box */
+    .verify-box {
+      background: var(--primary-bg);
+      border-left: 3px solid var(--primary);
+      padding: 0.6rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+      color: var(--primary-hover);
+    }
+
+    /* Formula */
+    .formula {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+      text-align: center;
+      color: var(--text);
+    }
+
+    /* Screenshots */
+    .screenshot {
+      margin: 1.25rem 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--screenshot-shadow);
+      border: 1px solid var(--screenshot-border);
+    }
+    .screenshot img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .screenshot img:hover {
+      transform: scale(1.02);
+      filter: brightness(1.1);
+    }
+    .screenshot-caption {
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Theme compare */
+    .theme-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .theme-compare .screenshot { margin: 0; }
+    .theme-label {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Performance table */
+    .perf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+    .perf-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border);
+    }
+    .perf-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .perf-table .before { color: var(--red); }
+    .perf-table .after { color: var(--green); font-weight: 600; }
+
+    /* Summary cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+    .summary-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .summary-card .number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .summary-card .label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Test box */
+    .test-box {
+      background: var(--hero-gradient);
+      color: white;
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin: 1.25rem 0;
+      text-align: center;
+    }
+    .test-box h3 {
+      color: white;
+      font-size: 1.1rem;
+      margin: 0 0 0.4rem;
+    }
+    .test-box p {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .test-box a {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 0.55rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: all 0.15s;
+    }
+    .test-box a:hover {
+      background: rgba(255,255,255,0.25);
+    }
+    .test-box .credentials {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    /* Walkthrough */
+    .walkthrough {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+    .walkthrough li {
+      counter-increment: step;
+      padding: 0.6rem 0 0.6rem 2.5rem;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .walkthrough li:last-child { border-bottom: none; }
+    .walkthrough li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 24px;
+      height: 24px;
+      background: var(--primary-bg);
+      color: var(--primary);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.7rem;
+    }
+    .walkthrough li strong { color: var(--text); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 200;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 8px 48px rgba(0, 0, 0, 0.5);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    /* Floating theme toggle - hidden, using sidebar button only */
+    .theme-toggle-float {
+      display: none;
+    }
+
+    /* Sidebar overlay (mobile) */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      z-index: 99;
+      transition: background 0.35s ease;
+    }
+    .sidebar-overlay.open {
+      display: block;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Roadmap cards */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .roadmap-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .roadmap-card .roadmap-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .roadmap-card h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    .roadmap-card ul { padding-left: 1rem; margin: 0; }
+    [dir="rtl"] .roadmap-card ul { padding-left: 0; padding-right: 1rem; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        height: 100vh;
+        z-index: 100;
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+      }
+      [dir="rtl"] .sidebar {
+        left: auto;
+        right: 0;
+        transform: translateX(100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px var(--shadow);
+      }
+      [dir="rtl"] .sidebar.open {
+        box-shadow: -4px 0 24px var(--shadow);
+      }
+      .mobile-toggle {
+        display: flex;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 98;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        box-shadow: 0 2px 8px var(--shadow);
+        transition: all var(--transition);
+      }
+      [dir="rtl"] .mobile-toggle { left: auto; right: 1rem; }
+      .mobile-toggle:hover {
+        background: var(--bg-hover);
+      }
+    }
+    @media (min-width: 901px) {
+      .mobile-toggle { display: none; }
+      .sidebar-overlay { display: none !important; }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.5rem; }
+      .hero-stats { gap: 1rem; }
+      .hero-stat .num { font-size: 1.25rem; }
+      .theme-compare { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .section { padding: 1.25rem; }
+      .container { padding: 1.5rem 1rem; }
+    }
+    @media print {
+      .sidebar, .mobile-toggle, .theme-toggle-float, .sidebar-overlay, .lightbox, .hero-cta, .download-btn { display: none !important; }
+      .layout { display: block !important; }
+      .container { max-width: 100%; padding: 0 1rem; }
+      .hero { background: white !important; border: none; padding: 2rem 1.5rem 1rem; }
+      .hero h1 { color: #1a1a2e !important; font-size: 2rem; }
+      .hero-eyebrow { color: #556cd6 !important; }
+      .hero p { color: #333 !important; }
+      .hero-stats { border-top: 2px solid #556cd6; padding-top: 1rem; margin-top: 1rem; }
+      .hero-stat .num { color: #556cd6 !important; font-size: 1.5rem; }
+      .hero-stat .label { color: #555 !important; }
+      .section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; margin-bottom: 1rem; }
+      .overview-section { border-left: 3px solid #556cd6 !important; border-right: none !important; background: #f8f8fc !important; }
+      .screenshot-wrapper img { max-height: 350px; }
+      .screenshot-caption { color: #666 !important; }
+      body { background: white !important; color: #1a1a1e !important; }
+      .section h2, .section h3 { color: #1a1a2e !important; }
+      .section p, .section li { color: #333 !important; }
+      .verify-box { background: #f0f4ff !important; border-color: #556cd6 !important; }
+      * { color-adjust: exact; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile sidebar toggle -->
+  <button class="mobile-toggle" onclick="openSidebar()">&#9776;</button>
+  <!-- Floating theme toggle -->
+  <button class="theme-toggle-float" onclick="toggleTheme()" title="Toggle theme" id="themeBtnFloat">&#9790;</button>
+  <!-- Sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">S</div>
+          <div class="sidebar-logo-text">SiteHub</div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">&#9790;</button>
+      </div>
+
+      <!-- Language toggle -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')" id="langBtnEn">EN</button>
+        <button class="lang-btn" onclick="setLang('ar')" id="langBtnAr">AR</button>
+      </div>
+
+      <button class="download-btn" onclick="window.print()" data-i18n="downloadPdf">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </button>
+
+      <h3 data-i18n="releases">Releases</h3>
+      <ul class="release-list">
+        <li class="release-item active">
+          <div class="release-version">v2.0 <span class="release-tag current" data-i18n="staging">Staging</span></div>
+          <div class="release-date" data-i18n="v2date">March 2026 &middot; Build 1380</div>
+        </li>
+        <li class="release-item">
+          <div class="release-version">v1.0 <span class="release-tag prod" data-i18n="production">Production</span></div>
+          <div class="release-date" data-i18n="v1date">October 2025</div>
+        </li>
+      </ul>
+
+      <div class="sidebar-toc">
+        <h3 data-i18n="onThisPage">On This Page</h3>
+        <a href="#weighted-average"><span class="feature-num" style="width:18px;height:18px;font-size:0.6rem;border-radius:4px;">1</span> <span data-i18n="toc1">Inventory Valuation</span> <span class="toc-badge requested" data-i18n="tocReq">Req</span></a>
+        <a href="#delivery-notes"><span class="feature-num" style="width:18px;height:18px;font-size:0.6rem;border-radius:4px;">2</span> <span data-i18n="toc2">Edit Delivery Notes</span> <span class="toc-badge requested" data-i18n="tocReq2">Req</span></a>
+        <a href="#audit-export"><span class="feature-num" style="width:18px;height:18px;font-size:0.6rem;border-radius:4px;">3</span> <span data-i18n="toc3">Audit History Export</span> <span class="toc-badge requested" data-i18n="tocReq3">Req</span></a>
+        <a href="#active-inactive"><span class="feature-num" style="width:18px;height:18px;font-size:0.6rem;border-radius:4px;">4</span> <span data-i18n="toc4">Active/Inactive Flags</span> <span class="toc-badge requested" data-i18n="tocReq4">Req</span></a>
+        <a href="#tagging"><span class="feature-num" style="width:18px;height:18px;font-size:0.6rem;border-radius:4px;">5</span> <span data-i18n="toc5">Project Tagging</span> <span class="toc-badge requested" data-i18n="tocReq5">Req</span></a>
+        <a href="#closing-inventory"><span data-i18n="toc6">Closing Inventory</span> <span class="toc-badge new" data-i18n="tocNew">New</span></a>
+        <a href="#health-check"><span data-i18n="toc7">Health Check</span> <span class="toc-badge new" data-i18n="tocNew2">New</span></a>
+        <a href="#ui"><span data-i18n="toc8">UI Refresh</span> <span class="toc-badge improved" data-i18n="tocImp">Imp</span></a>
+        <a href="#performance"><span data-i18n="toc9">Performance</span> <span class="toc-badge improved" data-i18n="tocImp2">Imp</span></a>
+        <a href="#coming-next"><span data-i18n="toc10">Coming Next</span> <span class="toc-badge" style="background: var(--primary-bg); color: var(--primary);" data-i18n="tocSoon">Soon</span></a>
+        <a href="#how-to-test"><span data-i18n="toc11">How to Test</span></a>
+      </div>
+    </div>
+
+    <div class="main-content">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-eyebrow" data-i18n="heroEyebrow">Release Notes</div>
+          <h1>SiteHub v2.0</h1>
+          <p data-i18n="heroDesc">All requested features delivered, plus new reporting tools, a complete UI refresh, and performance upgrades.</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num">5/5</div>
+              <div class="label" data-i18n="statFeatures">Features</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">3</div>
+              <div class="label" data-i18n="statTools">New Tools</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">6&times;</div>
+              <div class="label" data-i18n="statFaster">Faster</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">15+</div>
+              <div class="label" data-i18n="statFixes">Bug Fixes</div>
+            </div>
+          </div>
+          <div class="hero-cta">
+            <a href="https://test.siteshub.app" target="_blank" data-i18n="heroCta">Open Test Environment &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+
+        <!-- Overview -->
+        <div class="section overview-section" style="border-left: 3px solid var(--primary); background: var(--bg-surface);">
+          <p style="font-size: 1.05rem; color: var(--text); line-height: 1.8; margin: 0;" data-i18n="overview">This release covers <strong>everything requested by the Finance department</strong> — inventory valuation using weighted averages, editable delivery notes, full audit trail exports, active/inactive item management, and project tagging. Beyond the requests, we've added <strong>three new tools</strong>: a Closing Inventory Report that can reconstruct your inventory value as of any past date, an automated Health Check that verifies data integrity across all items, and saved valuation snapshots for month-end and quarter-end records. The entire interface has been <strong>redesigned</strong> with dark mode, modernized store views, and mobile support. Under the hood, reports now handle <strong>48,000+ transactions</strong> without issues, catalog loading is <strong>6&times; faster</strong>, and all data writes are now atomic.</p>
+        </div>
+
+        <!-- 1. Weighted Average -->
+        <div class="section" id="weighted-average">
+          <h2><span class="feature-num">1</span> <span data-i18n="f1title">Inventory Valuation</span> <span class="section-badge requested" data-i18n="badgeRequested">Requested</span></h2>
+          <p class="section-subtitle" data-i18n="f1sub">Weighted average cost method — auto-calculated across all transactions.</p>
+          <ul>
+            <li data-i18n="f1li1">The <strong>Rate</strong> field on each item is auto-calculated as the weighted average cost across all incoming stock transactions</li>
+            <li data-i18n="f1li2"><strong>Value</strong> is calculated as: Current Quantity &times; Weighted Average Rate</li>
+            <li data-i18n="f1li3">Values visible in item details, store exports, and the Closing Inventory Report</li>
+            <li data-i18n="f1li4">Matches the format from the sample report (INVENTORY-DF_FM_STORE-SEP-2025.xlsx)</li>
+          </ul>
+          <div class="formula" data-i18n="f1formula">Weighted Avg Rate = Total Cost of All Purchases &divide; Total Quantity Purchased</div>
+          <div class="verify-box" data-i18n="f1verify"><strong>How to verify:</strong> Open any store &rarr; tap an item &rarr; view the Rate and Value fields.</div>
+          <div class="screenshot">
+            <img src="screenshots/01-item-detail-weighted-average.png" alt="Item detail showing weighted average rate and total value">
+            <div class="screenshot-caption" data-i18n="f1caption">Item detail — Rate: 21.14 AED/Nos (weighted average from 56 transactions), Value: 4,248.72 AED</div>
+          </div>
+        </div>
+
+        <!-- 2. Edit Delivery Notes -->
+        <div class="section" id="delivery-notes">
+          <h2><span class="feature-num">2</span> <span data-i18n="f2title">Edit Delivery Notes</span> <span class="section-badge requested" data-i18n="badgeRequested2">Requested</span></h2>
+          <p class="section-subtitle" data-i18n="f2sub">Update invoice details on any transaction after the fact.</p>
+          <ul>
+            <li data-i18n="f2li1">Any stock-in transaction can be edited after recording</li>
+            <li data-i18n="f2li2">Editable fields: <strong>Note</strong>, <strong>Invoice Number</strong>, <strong>Supplier</strong>, and <strong>Project</strong></li>
+            <li data-i18n="f2li3">Original transaction data preserved — only metadata fields updated</li>
+            <li data-i18n="f2li4">Full audit trail maintained</li>
+          </ul>
+          <div class="verify-box" data-i18n="f2verify"><strong>How to verify:</strong> Open any item &rarr; History &rarr; tap a stock-in transaction &rarr; Edit.</div>
+          <div class="screenshot">
+            <img src="screenshots/02-edit-delivery-notes.png" alt="Edit Transaction dialog">
+            <div class="screenshot-caption" data-i18n="f2caption">Edit Transaction dialog — Note, Invoice Number, Supplier, and Project fields</div>
+          </div>
+        </div>
+
+        <!-- 3. Audit History Export -->
+        <div class="section" id="audit-export">
+          <h2><span class="feature-num">3</span> <span data-i18n="f3title">Audit History Export</span> <span class="section-badge requested" data-i18n="badgeRequested3">Requested</span></h2>
+          <p class="section-subtitle" data-i18n="f3sub">Export full transaction history per item or per store.</p>
+          <ul>
+            <li data-i18n="f3li1"><strong>Audit Trail Export</strong> — all transactions for the entire store within a date range</li>
+            <li data-i18n="f3li2"><strong>Item-level export</strong> — from any item's History view via "Export History"</li>
+            <li data-i18n="f3li3">Excel-compatible CSV with finance-friendly column headers</li>
+            <li data-i18n="f3li4">Includes: Date, Time, Type, Quantity, Rate, Value, Running Balance, Notes, User</li>
+            <li data-i18n="f3li5">Handles large datasets reliably (tested with <strong>48,000+ transactions</strong>)</li>
+          </ul>
+          <div class="verify-box" data-i18n="f3verify"><strong>How to verify:</strong> Open a store &rarr; Reports &rarr; Generate Reports &rarr; Audit Trail Export.</div>
+          <div class="screenshot">
+            <img src="screenshots/03-reports-audit-trail.png" alt="Audit trail export dialog">
+            <div class="screenshot-caption" data-i18n="f3caption">Generate Reports dialog — Audit Trail Export with date range picker</div>
+          </div>
+        </div>
+
+        <!-- 4. Active/Inactive Flags -->
+        <div class="section" id="active-inactive">
+          <h2><span class="feature-num">4</span> <span data-i18n="f4title">Active/Inactive Flags</span> <span class="section-badge requested" data-i18n="badgeRequested4">Requested</span></h2>
+          <p class="section-subtitle" data-i18n="f4sub">Flag obsolete items and filter them in reports.</p>
+          <ul>
+            <li data-i18n="f4li1">Items toggled between <strong>Active</strong> and <strong>Inactive</strong> status</li>
+            <li data-i18n="f4li2">All exports include an Active/Inactive column</li>
+            <li data-i18n="f4li3">Store item list filterable by status</li>
+            <li data-i18n="f4li4">Inactive items excluded from reports by default, with option to include</li>
+            <li data-i18n="f4li5">Health Check separately reports inactive items</li>
+          </ul>
+          <div class="verify-box" data-i18n="f4verify"><strong>How to verify:</strong> Tap an item &rarr; see the Active/Inactive toggle. Use the filter dropdown to filter by status.</div>
+          <p><em data-i18n="f4note">Visible in Screenshot 1 — the blue "Active" toggle on the item detail view.</em></p>
+        </div>
+
+        <!-- 5. Project Tagging -->
+        <div class="section" id="tagging">
+          <h2><span class="feature-num">5</span> <span data-i18n="f5title">Project Tagging</span> <span class="section-badge requested" data-i18n="badgeRequested5">Requested</span></h2>
+          <p class="section-subtitle" data-i18n="f5sub">Tag transactions per project for cost tracking.</p>
+          <ul>
+            <li data-i18n="f5li1"><strong>Project</strong> field added to stock out and transfer transactions</li>
+            <li data-i18n="f5li2">Assign transactions to a project when recording</li>
+            <li data-i18n="f5li3">Project field editable on existing transactions via Edit</li>
+            <li data-i18n="f5li4">Included in all audit trail exports</li>
+            <li data-i18n="f5li5">Full tag-based filtering per project planned for a future phase</li>
+          </ul>
+          <div class="verify-box" data-i18n="f5verify"><strong>How to verify:</strong> Stock Out on any item &rarr; notice the Project field. Also visible in Edit Transaction.</div>
+        </div>
+
+        <!-- Closing Inventory -->
+        <div class="section" id="closing-inventory">
+          <h2><span data-i18n="f6title">Closing Inventory Report</span> <span class="section-badge new" data-i18n="badgeNew">New</span></h2>
+          <p class="section-subtitle" data-i18n="f6sub">Generate accurate inventory valuations as of any date.</p>
+          <ul>
+            <li data-i18n="f6li1">Uses <strong>full transaction replay</strong> — recalculates every item's quantity and weighted average rate</li>
+            <li data-i18n="f6li2">Generates accurate <strong>historical valuations</strong> (not just current state)</li>
+            <li data-i18n="f6li3">Option to <strong>save a valuation snapshot</strong> for future reference</li>
+            <li data-i18n="f6li4">Saved snapshots can be viewed, compared, exported to Excel, and deleted</li>
+            <li data-i18n="f6li5">"Include inactive items" checkbox for comprehensive reporting</li>
+            <li data-i18n="f6li6">Real-time progress indicator during generation</li>
+          </ul>
+          <div class="verify-box" data-i18n="f6verify"><strong>How to verify:</strong> Reports &rarr; Generate Reports &rarr; Closing Inventory &rarr; select date &rarr; Generate.</div>
+          <div class="screenshot">
+            <img src="screenshots/04-closing-inventory-report.png" alt="Closing inventory report">
+            <div class="screenshot-caption" data-i18n="f6caption">Closing Inventory — date picker, inactive items toggle, save snapshot option, and Saved Valuations</div>
+          </div>
+        </div>
+
+        <!-- Health Check -->
+        <div class="section" id="health-check">
+          <h2><span data-i18n="f7title">Inventory Health Check</span> <span class="section-badge new" data-i18n="badgeNew2">New</span></h2>
+          <p class="section-subtitle" data-i18n="f7sub">Automated integrity verification for finance audits.</p>
+          <ul>
+            <li data-i18n="f7li1">Verifies every item's stored quantity matches its transaction history</li>
+            <li data-i18n="f7li2">Detects rate inconsistencies and missing rates</li>
+            <li data-i18n="f7li3"><strong>Store Summary</strong> with inventory value and transaction count (drift detection)</li>
+            <li data-i18n="f7li4">Categorized tabs: Mismatches, Out of Stock, Reorder, Archive, Stale, Missing Rates</li>
+            <li data-i18n="f7li5">One-tap <strong>Auto-Correct</strong> for quantity mismatches</li>
+            <li data-i18n="f7li6"><strong>Generate Report</strong> exports full results to Excel</li>
+          </ul>
+          <div class="verify-box" data-i18n="f7verify"><strong>How to verify:</strong> Open a store &rarr; tap the shield icon in the header.</div>
+          <div class="screenshot">
+            <img src="screenshots/05-health-check.png" alt="Health check results">
+            <div class="screenshot-caption" data-i18n="f7caption">Inventory Verification — 652,994 AED value, 48,835 transactions, categorized results with Auto-Correct</div>
+          </div>
+        </div>
+
+        <!-- UI Improvements -->
+        <div class="section" id="ui">
+          <h2><span data-i18n="f8title">User Interface Refresh</span> <span class="section-badge improved" data-i18n="badgeImproved">Improved</span></h2>
+          <p class="section-subtitle" data-i18n="f8sub">Complete visual overhaul with dark mode, modernized views, and mobile support.</p>
+
+          <h3 data-i18n="f8h3dark">Dark Mode</h3>
+          <p data-i18n="f8darkDesc">Full dark mode support. Toggle using the sun/moon icon in the sidebar.</p>
+          <div class="theme-compare">
+            <div>
+              <div class="theme-label" data-i18n="lightMode">Light Mode</div>
+              <div class="screenshot"><img src="screenshots/08-dashboard-light-mode.png" alt="Light mode"></div>
+            </div>
+            <div>
+              <div class="theme-label" data-i18n="darkMode">Dark Mode</div>
+              <div class="screenshot"><img src="screenshots/06-dashboard.png" alt="Dark mode"></div>
+            </div>
+          </div>
+
+          <h3 data-i18n="f8h3store">Modernized Store View</h3>
+          <ul>
+            <li data-i18n="f8storeLi1"><strong>KPI cards</strong> — Total Items, Total Value, Transactions, Out of Stock</li>
+            <li data-i18n="f8storeLi2"><strong>Stock status pills</strong> — In Stock (green), Low Stock (orange), Out of Stock (red)</li>
+            <li data-i18n="f8storeLi3">Search with category filter, item images and codes at a glance</li>
+          </ul>
+          <div class="screenshot">
+            <img src="screenshots/07-store-items-list.png" alt="Store items list">
+            <div class="screenshot-caption" data-i18n="f8storeCaption">Main Store — 2,678 items with stock status indicators and store KPIs</div>
+          </div>
+
+          <h3 data-i18n="f8h3admin">Redesigned Admin</h3>
+          <ul>
+            <li data-i18n="f8adminLi1">Card-based layout with grouped sections and distinct icons</li>
+            <li data-i18n="f8adminLi2">Modernized all dialogs across the system</li>
+          </ul>
+          <div class="screenshot">
+            <img src="screenshots/09-admin-panel.png" alt="Admin panel">
+            <div class="screenshot-caption" data-i18n="f8adminCaption">Admin — Users Management and Data Master sections</div>
+          </div>
+
+          <h3 data-i18n="f8h3mobile">Mobile</h3>
+          <ul>
+            <li data-i18n="f8mobileLi1">Fixed scrolling issues, swipe-to-close gestures, better touch targets</li>
+          </ul>
+          <div class="screenshot">
+            <img src="screenshots/10-mobile-dashboard.png" alt="Mobile view">
+            <div class="screenshot-caption" data-i18n="f8mobileCaption">SiteHub on tablet — responsive layout</div>
+          </div>
+        </div>
+
+        <!-- Performance -->
+        <div class="section" id="performance">
+          <h2><span data-i18n="f9title">Performance &amp; Stability</span> <span class="section-badge improved" data-i18n="badgeImproved2">Improved</span></h2>
+          <p class="section-subtitle" data-i18n="f9sub">Behind-the-scenes improvements for speed and reliability.</p>
+          <table class="perf-table">
+            <thead><tr><th data-i18n="perfArea">Area</th><th data-i18n="perfBefore">Before</th><th data-i18n="perfAfter">After</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="perf1a">Item Types catalog</td><td class="before" data-i18n="perf1b">~30 seconds</td><td class="after" data-i18n="perf1c">Under 5 seconds</td></tr>
+              <tr><td data-i18n="perf2a">Report exports</td><td class="before" data-i18n="perf2b">Server crash on 48K+ rows</td><td class="after" data-i18n="perf2c">Handles any size</td></tr>
+              <tr><td data-i18n="perf3a">Database queries</td><td class="before" data-i18n="perf3b">Missing indexes</td><td class="after" data-i18n="perf3c">Properly indexed</td></tr>
+              <tr><td data-i18n="perf4a">Category rename</td><td class="before" data-i18n="perf4b">Updated 1 of N items</td><td class="after" data-i18n="perf4c">Updates all correctly</td></tr>
+              <tr><td data-i18n="perf5a">Transaction writes</td><td class="before" data-i18n="perf5b">Could leave partial data</td><td class="after" data-i18n="perf5c">Atomic (all or nothing)</td></tr>
+              <tr><td data-i18n="perf6a">Report memory</td><td class="before" data-i18n="perf6b">Loaded entire dataset</td><td class="after" data-i18n="perf6c">Streams row by row</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- How to Test -->
+        <div class="section" id="how-to-test">
+          <h2 data-i18n="testTitle">How to Test</h2>
+          <div class="test-box">
+            <h3 data-i18n="testEnv">Test Environment</h3>
+            <p data-i18n="testDesc">Use your existing login credentials. Changes here do not affect production.</p>
+            <a href="https://test.siteshub.app" target="_blank">test.siteshub.app</a>
+            <div class="credentials" data-i18n="testCreds">Same accounts as production</div>
+          </div>
+          <h3 data-i18n="walkTitle">Suggested Walkthrough</h3>
+          <ol class="walkthrough">
+            <li data-i18n="walk1"><strong>Log in</strong> at test.siteshub.app — notice the updated dashboard</li>
+            <li data-i18n="walk2"><strong>Toggle dark mode</strong> — sun/moon icon in the sidebar</li>
+            <li data-i18n="walk3"><strong>Open Main Store</strong> — item list with stock status pills</li>
+            <li data-i18n="walk4"><strong>Tap any item</strong> — check weighted average Rate and Value</li>
+            <li data-i18n="walk5"><strong>View history</strong> — tap a transaction &rarr; Edit to test delivery notes</li>
+            <li data-i18n="walk6"><strong>Export audit trail</strong> — Reports &rarr; Audit Trail Export</li>
+            <li data-i18n="walk7"><strong>Closing inventory</strong> — Reports &rarr; Closing Inventory &rarr; pick date</li>
+            <li data-i18n="walk8"><strong>Save valuation</strong> — check "Save valuation snapshot"</li>
+            <li data-i18n="walk9"><strong>Health check</strong> — shield icon in store header</li>
+            <li data-i18n="walk10"><strong>Admin panel</strong> — tap Admin in sidebar</li>
+            <li data-i18n="walk11"><strong>Mobile</strong> — open on your phone</li>
+          </ol>
+        </div>
+
+        <!-- Coming Next -->
+        <div class="section" id="coming-next">
+          <h2><span data-i18n="nextTitle">Coming Next</span> <span class="section-badge" style="background: var(--primary-bg); color: var(--primary);" data-i18n="badgeRoadmap">Roadmap</span></h2>
+          <p class="section-subtitle" data-i18n="nextSub">What we're working on for the next release.</p>
+
+          <div class="roadmap-grid">
+            <div class="roadmap-card">
+              <div class="roadmap-icon">&#129302;</div>
+              <h3 data-i18n="nextAiTitle">AI-Powered Insights</h3>
+              <ul>
+                <li data-i18n="nextAi1">Smart reorder suggestions based on consumption patterns</li>
+                <li data-i18n="nextAi2">Anomaly detection for unusual stock movements</li>
+                <li data-i18n="nextAi3">Demand forecasting and trend analysis</li>
+                <li data-i18n="nextAi4">Natural language queries — "Which items are running low?"</li>
+              </ul>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-icon">&#128203;</div>
+              <h3 data-i18n="nextProjTitle">Project-Based Planning</h3>
+              <ul>
+                <li data-i18n="nextProj1">Full project management for inventory allocation</li>
+                <li data-i18n="nextProj2">Allocate and reserve stock per project</li>
+                <li data-i18n="nextProj3">Per-project cost tracking and budget reports</li>
+                <li data-i18n="nextProj4">Cross-project consumption comparison</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+          <h2 data-i18n="summaryTitle">Summary</h2>
+          <div class="summary-grid">
+            <div class="summary-card"><div class="number">5 / 5</div><div class="label" data-i18n="sumFeatures">Requested Features</div></div>
+            <div class="summary-card"><div class="number">3</div><div class="label" data-i18n="sumTools">New Tools</div></div>
+            <div class="summary-card"><div class="number">6&times;</div><div class="label" data-i18n="sumFaster">Faster Catalog</div></div>
+            <div class="summary-card"><div class="number">15+</div><div class="label" data-i18n="sumFixes">Bug Fixes</div></div>
+          </div>
+          <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;" data-i18n="summaryFooter">
+            Please review on the test environment and let us know if anything needs adjustment before we deploy to production.<br>
+            Happy to schedule a walkthrough call if helpful.
+          </p>
+        </div>
+
+      </div>
+
+      <footer>
+        <p>&copy; 2026 <a href="https://meronex.com">Meronex</a> &middot; SiteHub Inventory Management</p>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+  </div>
+
+  <script>
+    // === TRANSLATIONS ===
+    const translations = {
+      ar: {
+        // Sidebar
+        downloadPdf: "تحميل PDF",
+        releases: "الإصدارات",
+        staging: "تجريبي",
+        production: "إنتاج",
+        v2date: "مارس ٢٠٢٦ · بناء 1380",
+        v1date: "أكتوبر ٢٠٢٥",
+        onThisPage: "في هذه الصفحة",
+        toc1: "تقييم المخزون", toc2: "تعديل إذن التسليم", toc3: "تصدير سجل التدقيق",
+        toc4: "علامات نشط/غير نشط", toc5: "وسم المشاريع", toc6: "تقرير جرد الإقفال",
+        toc7: "فحص سلامة المخزون", toc8: "تحديث الواجهة", toc9: "الأداء", toc10: "قريباً", toc11: "كيفية الاختبار",
+        tocReq: "مطلوب", tocReq2: "مطلوب", tocReq3: "مطلوب", tocReq4: "مطلوب", tocReq5: "مطلوب",
+        tocNew: "جديد", tocNew2: "جديد", tocImp: "محسّن", tocImp2: "محسّن", tocSoon: "قريباً",
+
+        // Hero
+        heroEyebrow: "ملاحظات الإصدار",
+        heroDesc: "تم تسليم جميع الميزات المطلوبة، بالإضافة إلى أدوات تقارير جديدة، تحديث شامل للواجهة، وتحسينات في الأداء.",
+        statFeatures: "ميزات", statTools: "أدوات جديدة", statFaster: "أسرع", statFixes: "إصلاحات",
+        heroCta: "فتح بيئة الاختبار \u2190",
+
+        // Overview
+        overview: "يغطي هذا الإصدار <strong>جميع ما طلبه قسم المالية</strong> — تقييم المخزون بطريقة المتوسط المرجح، تعديل إذون التسليم، تصدير سجل التدقيق الكامل، إدارة الأصناف النشطة/غير النشطة، ووسم المشاريع. بالإضافة إلى المطلوب، أضفنا <strong>ثلاث أدوات جديدة</strong>: تقرير جرد الإقفال الذي يعيد حساب قيمة المخزون لأي تاريخ سابق، فحص سلامة تلقائي يتحقق من تكامل البيانات لجميع الأصناف، ولقطات تقييم محفوظة لنهاية الشهر والربع. تم <strong>إعادة تصميم</strong> الواجهة بالكامل مع الوضع الداكن، وعرض محدث للمتاجر، ودعم الهاتف المحمول. من الداخل، التقارير تتعامل الآن مع <strong>أكثر من ٤٨,٠٠٠ معاملة</strong> بدون مشاكل، تحميل الكتالوج <strong>أسرع ٦ مرات</strong>، وجميع عمليات الكتابة أصبحت ذرّية.",
+
+        // Feature 1
+        f1title: "تقييم المخزون", badgeRequested: "مطلوب",
+        f1sub: "طريقة المتوسط المرجح للتكلفة — يُحسب تلقائياً عبر جميع المعاملات.",
+        f1li1: "حقل <strong>السعر</strong> لكل صنف يُحسب تلقائياً كمتوسط مرجح للتكلفة عبر جميع معاملات الاستلام",
+        f1li2: "<strong>القيمة</strong> تُحسب كالتالي: الكمية الحالية × سعر المتوسط المرجح",
+        f1li3: "القيم مرئية في تفاصيل الصنف، تصدير المتجر، وتقرير جرد الإقفال",
+        f1li4: "يتطابق مع نموذج التقرير (INVENTORY-DF_FM_STORE-SEP-2025.xlsx)",
+        f1formula: "سعر المتوسط المرجح = إجمالي تكلفة جميع المشتريات ÷ إجمالي الكمية المشتراة",
+        f1verify: "<strong>للتحقق:</strong> افتح أي متجر ← اضغط على صنف ← شاهد حقلي السعر والقيمة.",
+        f1caption: "تفاصيل الصنف — السعر: 21.14 درهم/قطعة (متوسط مرجح من 56 معاملة)، القيمة: 4,248.72 درهم",
+
+        // Feature 2
+        f2title: "تعديل إذن التسليم", badgeRequested2: "مطلوب",
+        f2sub: "تحديث تفاصيل الفاتورة لأي معاملة بعد تسجيلها.",
+        f2li1: "يمكن تعديل أي معاملة استلام بعد التسجيل",
+        f2li2: "الحقول القابلة للتعديل: <strong>الملاحظة</strong>، <strong>رقم الفاتورة</strong>، <strong>المورد</strong>، و<strong>المشروع</strong>",
+        f2li3: "بيانات المعاملة الأصلية محفوظة — يتم تحديث حقول البيانات الوصفية فقط",
+        f2li4: "سجل تدقيق كامل محفوظ",
+        f2verify: "<strong>للتحقق:</strong> افتح أي صنف ← السجل ← اضغط على معاملة استلام ← تعديل.",
+        f2caption: "نافذة تعديل المعاملة — حقول الملاحظة، رقم الفاتورة، المورد، والمشروع",
+
+        // Feature 3
+        f3title: "تصدير سجل التدقيق", badgeRequested3: "مطلوب",
+        f3sub: "تصدير سجل المعاملات الكامل لكل صنف أو لكل متجر.",
+        f3li1: "<strong>تصدير سجل التدقيق</strong> — جميع المعاملات للمتجر بالكامل ضمن نطاق زمني",
+        f3li2: "<strong>تصدير على مستوى الصنف</strong> — من عرض سجل أي صنف عبر \"تصدير السجل\"",
+        f3li3: "ملف CSV متوافق مع Excel بعناوين أعمدة مناسبة للمالية",
+        f3li4: "يشمل: التاريخ، الوقت، النوع، الكمية، السعر، القيمة، الرصيد الجاري، الملاحظات، المستخدم",
+        f3li5: "يتعامل مع مجموعات بيانات كبيرة بموثوقية (تم اختباره مع <strong>أكثر من ٤٨,٠٠٠ معاملة</strong>)",
+        f3verify: "<strong>للتحقق:</strong> افتح متجر ← التقارير ← إنشاء تقارير ← تصدير سجل التدقيق.",
+        f3caption: "نافذة إنشاء التقارير — تصدير سجل التدقيق مع منتقي النطاق الزمني",
+
+        // Feature 4
+        f4title: "علامات نشط/غير نشط", badgeRequested4: "مطلوب",
+        f4sub: "وضع علامة على الأصناف المتقادمة وتصفيتها في التقارير.",
+        f4li1: "التبديل بين حالة <strong>نشط</strong> و<strong>غير نشط</strong> للأصناف",
+        f4li2: "جميع التصديرات تتضمن عمود نشط/غير نشط",
+        f4li3: "قائمة أصناف المتجر قابلة للتصفية حسب الحالة",
+        f4li4: "الأصناف غير النشطة مستبعدة من التقارير افتراضياً، مع خيار تضمينها",
+        f4li5: "فحص السلامة يُبلغ عن الأصناف غير النشطة بشكل منفصل",
+        f4verify: "<strong>للتحقق:</strong> اضغط على صنف ← شاهد مفتاح نشط/غير نشط. استخدم قائمة التصفية للتصفية حسب الحالة.",
+        f4note: "مرئي في لقطة الشاشة 1 — مفتاح \"نشط\" الأزرق في عرض تفاصيل الصنف.",
+
+        // Feature 5
+        f5title: "وسم المشاريع", badgeRequested5: "مطلوب",
+        f5sub: "وسم المعاملات حسب المشروع لتتبع التكاليف.",
+        f5li1: "تمت إضافة حقل <strong>المشروع</strong> لمعاملات الصرف والتحويل",
+        f5li2: "تعيين المعاملات لمشروع عند التسجيل",
+        f5li3: "حقل المشروع قابل للتعديل في المعاملات الحالية عبر التعديل",
+        f5li4: "مضمّن في جميع تصديرات سجل التدقيق",
+        f5li5: "التصفية الكاملة حسب المشروع مخططة لمرحلة مستقبلية",
+        f5verify: "<strong>للتحقق:</strong> صرف على أي صنف ← لاحظ حقل المشروع. مرئي أيضاً في تعديل المعاملة.",
+
+        // Feature 6 - Closing Inventory
+        f6title: "تقرير جرد الإقفال", badgeNew: "جديد",
+        f6sub: "إنشاء تقييمات مخزون دقيقة لأي تاريخ.",
+        f6li1: "يستخدم <strong>إعادة تشغيل المعاملات بالكامل</strong> — يعيد حساب كمية وسعر المتوسط المرجح لكل صنف",
+        f6li2: "ينشئ <strong>تقييمات تاريخية</strong> دقيقة (وليس فقط الحالة الحالية)",
+        f6li3: "خيار <strong>حفظ لقطة التقييم</strong> للرجوع إليها مستقبلاً",
+        f6li4: "يمكن عرض اللقطات المحفوظة ومقارنتها وتصديرها إلى Excel وحذفها",
+        f6li5: "خانة \"تضمين الأصناف غير النشطة\" للتقارير الشاملة",
+        f6li6: "مؤشر تقدم في الوقت الفعلي أثناء الإنشاء",
+        f6verify: "<strong>للتحقق:</strong> التقارير ← إنشاء تقارير ← جرد الإقفال ← اختر تاريخ ← إنشاء.",
+        f6caption: "جرد الإقفال — منتقي التاريخ، خيار الأصناف غير النشطة، حفظ اللقطة، والتقييمات المحفوظة",
+
+        // Feature 7 - Health Check
+        f7title: "فحص سلامة المخزون", badgeNew2: "جديد",
+        f7sub: "تحقق تلقائي من سلامة البيانات لعمليات التدقيق المالي.",
+        f7li1: "يتحقق من تطابق الكمية المخزنة لكل صنف مع سجل معاملاته",
+        f7li2: "يكشف عدم تناسق الأسعار والأسعار المفقودة",
+        f7li3: "<strong>ملخص المتجر</strong> بقيمة المخزون وعدد المعاملات (كشف الانحراف)",
+        f7li4: "تبويبات مصنفة: عدم تطابق، نفاد المخزون، إعادة الطلب، الأرشيف، الراكد، أسعار مفقودة",
+        f7li5: "<strong>تصحيح تلقائي</strong> بضغطة واحدة لعدم تطابق الكميات",
+        f7li6: "<strong>إنشاء تقرير</strong> يصدّر النتائج الكاملة إلى Excel",
+        f7verify: "<strong>للتحقق:</strong> افتح متجر ← اضغط على أيقونة الدرع في الرأس.",
+        f7caption: "فحص سلامة المخزون — قيمة ٦٥٢,٩٩٤ درهم، ٤٨,٨٣٥ معاملة، نتائج مصنفة مع التصحيح التلقائي",
+
+        // Feature 8 - UI
+        f8title: "تحديث واجهة المستخدم", badgeImproved: "محسّن",
+        f8sub: "إعادة تصميم بصرية شاملة مع الوضع الداكن، وعروض محدثة، ودعم الهاتف المحمول.",
+        f8h3dark: "الوضع الداكن",
+        f8darkDesc: "دعم كامل للوضع الداكن. التبديل باستخدام أيقونة الشمس/القمر في الشريط الجانبي.",
+        lightMode: "الوضع الفاتح", darkMode: "الوضع الداكن",
+        f8h3store: "عرض المتجر المحدث",
+        f8storeLi1: "<strong>بطاقات المؤشرات</strong> — إجمالي الأصناف، إجمالي القيمة، المعاملات، نفاد المخزون",
+        f8storeLi2: "<strong>شارات حالة المخزون</strong> — متوفر (أخضر)، مخزون منخفض (برتقالي)، نفاد المخزون (أحمر)",
+        f8storeLi3: "بحث مع تصفية بالفئة، صور الأصناف والأكواد في لمحة",
+        f8storeCaption: "المتجر الرئيسي — ٢,٦٧٨ صنف مع مؤشرات حالة المخزون ومؤشرات المتجر",
+        f8h3admin: "لوحة الإدارة المحدثة",
+        f8adminLi1: "تصميم بالبطاقات مع أقسام مجمعة وأيقونات مميزة",
+        f8adminLi2: "تحديث جميع النوافذ عبر النظام",
+        f8adminCaption: "الإدارة — أقسام إدارة المستخدمين وبيانات النظام",
+        f8h3mobile: "الهاتف المحمول",
+        f8mobileLi1: "إصلاح مشاكل التمرير، إيماءات السحب للإغلاق، أهداف لمس أفضل",
+        f8mobileCaption: "SiteHub على الجهاز اللوحي — تصميم متجاوب",
+
+        // Feature 9 - Performance
+        f9title: "الأداء والاستقرار", badgeImproved2: "محسّن",
+        f9sub: "تحسينات خلف الكواليس للسرعة والموثوقية.",
+        perfArea: "المجال", perfBefore: "قبل", perfAfter: "بعد",
+        perf1a: "كتالوج أنواع الأصناف", perf1b: "~٣٠ ثانية", perf1c: "أقل من ٥ ثوانٍ",
+        perf2a: "تصدير التقارير", perf2b: "تعطل الخادم عند ٤٨ ألف+ صف", perf2c: "يتعامل مع أي حجم",
+        perf3a: "استعلامات قاعدة البيانات", perf3b: "فهارس مفقودة", perf3c: "مفهرس بشكل صحيح",
+        perf4a: "إعادة تسمية الفئة", perf4b: "حدّث 1 من N صنف", perf4c: "يحدّث الكل بشكل صحيح",
+        perf5a: "كتابة المعاملات", perf5b: "قد يترك بيانات جزئية", perf5c: "ذرّي (الكل أو لا شيء)",
+        perf6a: "ذاكرة التقارير", perf6b: "حمّل مجموعة البيانات كاملة", perf6c: "يبث صفاً بصف",
+
+        // How to Test
+        testTitle: "كيفية الاختبار",
+        testEnv: "بيئة الاختبار",
+        testDesc: "استخدم بيانات تسجيل الدخول الحالية. التغييرات هنا لا تؤثر على الإنتاج.",
+        testCreds: "نفس الحسابات في الإنتاج",
+        walkTitle: "خطوات الاختبار المقترحة",
+        walk1: "<strong>سجّل الدخول</strong> في test.siteshub.app — لاحظ لوحة المعلومات المحدثة",
+        walk2: "<strong>فعّل الوضع الداكن</strong> — أيقونة الشمس/القمر في الشريط الجانبي",
+        walk3: "<strong>افتح المتجر الرئيسي</strong> — قائمة الأصناف مع شارات حالة المخزون",
+        walk4: "<strong>اضغط على أي صنف</strong> — تحقق من سعر وقيمة المتوسط المرجح",
+        walk5: "<strong>عرض السجل</strong> — اضغط على معاملة ← تعديل لاختبار إذون التسليم",
+        walk6: "<strong>تصدير سجل التدقيق</strong> — التقارير ← تصدير سجل التدقيق",
+        walk7: "<strong>جرد الإقفال</strong> — التقارير ← جرد الإقفال ← اختر تاريخ",
+        walk8: "<strong>حفظ التقييم</strong> — حدد \"حفظ لقطة التقييم\"",
+        walk9: "<strong>فحص السلامة</strong> — أيقونة الدرع في رأس المتجر",
+        walk10: "<strong>لوحة الإدارة</strong> — اضغط على الإدارة في الشريط الجانبي",
+        walk11: "<strong>الهاتف المحمول</strong> — افتح على هاتفك",
+
+        // Coming Next
+        nextTitle: "قريباً", badgeRoadmap: "خارطة الطريق",
+        nextSub: "ما نعمل عليه للإصدار القادم.",
+        nextAiTitle: "رؤى مدعومة بالذكاء الاصطناعي",
+        nextAi1: "اقتراحات إعادة طلب ذكية بناءً على أنماط الاستهلاك",
+        nextAi2: "كشف الحالات الشاذة لحركات المخزون غير المعتادة",
+        nextAi3: "التنبؤ بالطلب وتحليل الاتجاهات",
+        nextAi4: "استعلامات بلغة طبيعية — \"ما الأصناف التي أوشكت على النفاد؟\"",
+        nextProjTitle: "التخطيط القائم على المشاريع",
+        nextProj1: "إدارة مشاريع كاملة لتخصيص المخزون",
+        nextProj2: "تخصيص وحجز المخزون لكل مشروع",
+        nextProj3: "تتبع التكاليف والميزانية لكل مشروع",
+        nextProj4: "مقارنة الاستهلاك عبر المشاريع",
+
+        // Summary
+        summaryTitle: "الملخص",
+        sumFeatures: "ميزات مطلوبة", sumTools: "أدوات جديدة", sumFaster: "كتالوج أسرع", sumFixes: "إصلاحات",
+        summaryFooter: "يرجى المراجعة في بيئة الاختبار وإبلاغنا إذا كان هناك أي تعديل مطلوب قبل النشر على الإنتاج.<br>يسعدنا ترتيب مكالمة شرح إذا كان ذلك مفيداً."
+      }
+    };
+
+    // Store original English HTML
+    const originalEN = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      originalEN[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+
+      if (lang === 'ar') {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations.ar[key]) el.innerHTML = translations.ar[key];
+        });
+      } else {
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (originalEN[key]) el.innerHTML = originalEN[key];
+        });
+      }
+
+      // Update active button
+      document.getElementById('langBtnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langBtnAr').classList.toggle('active', lang === 'ar');
+      localStorage.setItem('sitehub-release-lang', lang);
+    }
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.screenshot img').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img.src));
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Sidebar open/close
+    function openSidebar() {
+      document.querySelector('.sidebar').classList.add('open');
+      document.getElementById('sidebarOverlay').classList.add('open');
+    }
+    function closeSidebar() {
+      document.querySelector('.sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+
+    // Swipe to close sidebar
+    (function() {
+      let startX = 0, currentX = 0, swiping = false;
+      const sidebar = document.querySelector('.sidebar');
+
+      sidebar.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        currentX = startX;
+        swiping = true;
+        sidebar.style.transition = 'none';
+      });
+
+      sidebar.addEventListener('touchmove', (e) => {
+        if (!swiping) return;
+        currentX = e.touches[0].clientX;
+        const isRtl = document.documentElement.dir === 'rtl';
+        const diff = currentX - startX;
+        if ((!isRtl && diff < 0) || (isRtl && diff > 0)) {
+          sidebar.style.transform = 'translateX(' + diff + 'px)';
+        }
+      });
+
+      sidebar.addEventListener('touchend', () => {
+        if (!swiping) return;
+        swiping = false;
+        sidebar.style.transition = '';
+        const diff = currentX - startX;
+        const isRtl = document.documentElement.dir === 'rtl';
+        if ((!isRtl && diff < -80) || (isRtl && diff > 80)) {
+          closeSidebar();
+        }
+        sidebar.style.transform = '';
+      });
+    })();
+
+    // Theme toggle
+    function updateThemeIcons(theme) {
+      const icon = theme === 'dark' ? '\u263E' : '\u2600';
+      document.getElementById('themeBtn').innerHTML = icon;
+      document.getElementById('themeBtnFloat').innerHTML = icon;
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      updateThemeIcons(next);
+      localStorage.setItem('sitehub-release-theme', next);
+    }
+
+    // Restore theme
+    const savedTheme = localStorage.getItem('sitehub-release-theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.addEventListener('DOMContentLoaded', () => updateThemeIcons(savedTheme));
+    }
+
+    // Restore language (URL param takes priority)
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const savedLang = urlLang || localStorage.getItem('sitehub-release-lang');
+    if (savedLang && savedLang !== 'en') {
+      document.addEventListener('DOMContentLoaded', () => setLang(savedLang));
+    }
+
+    // Close mobile sidebar on link click
+    document.querySelectorAll('.sidebar-toc a').forEach(a => {
+      a.addEventListener('click', () => closeSidebar());
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>
